@@ -9,6 +9,9 @@ const TaskSchema = new mongoose.Schema({
   createdAt: { type: Number, default: Date.now },
   isCompleted: { type: Boolean, default: false },
   completedAt: Number,
+  timeReq: { type: Boolean, default: false },
+  time: String,
+
 });
 
 export default mongoose.models.Task || mongoose.model('Task', TaskSchema);

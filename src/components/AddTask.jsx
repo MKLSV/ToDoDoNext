@@ -7,10 +7,11 @@ export default function AddTask({ setOnModal, user }) {
     const [type, setType] = useState("задача");
     const [text, setText] = useState("");
     const [dueDate, setDueDate] = useState(null);
+    const [timeReq, setTimeReq] = useState(false);
+    const [time, setTime] = useState("");
     const [repeat, setRepeat] = useState(false);
 
     const today = new Date().toISOString().split("T")[0];
-
     const handleSubmit = async (e) => {
         e.stopPropagation()
         e.preventDefault();
@@ -20,6 +21,8 @@ export default function AddTask({ setOnModal, user }) {
             owner,
             type,
             text,
+            time,
+            timeReq,
             dueDate: dueDate ? new Date(dueDate).getTime() : null,
             repeat: dueDate ? repeat : false, // Повтор доступен только при наличии dueDate
             createdAt: Date.now(),
@@ -116,6 +119,31 @@ export default function AddTask({ setOnModal, user }) {
                     </div>
                 )}
 
+                <div className="form-group">
+                    <label htmlFor="timeReq">
+                        Установить время:
+                        <input
+                            type="checkbox"
+                            id="timeReq"
+                            checked={timeReq}
+                            onChange={(e) => setTimeReq(e.target.checked)}
+                            className="form-checkbox"
+                        />
+                    </label>
+
+                </div>
+
+                {timeReq && (
+                    <div className="form-group">
+                        <label htmlFor="time">Время выполнения:</label>
+                        <input
+                            type="time"
+                            id="time"
+                            name="time"
+                            onChange={(e) => setTime(e.target.value)}
+                            required />
+                    </div>
+                )}
                 <button type="submit" className="submit-button">
                     Добавить задачу
                 </button>

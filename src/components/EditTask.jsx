@@ -6,6 +6,8 @@ export default function EditTask({ task, setIsEditing, onUpdateTodo }) {
     const [type, setType] = useState(task.type);
     const [text, setText] = useState(task.text);
     const [dueDate, setDueDate] = useState(task.dueDate);
+    const [timeReq, setTimeReq] = useState(task.timeReq);
+    const [time, setTime] = useState(task.time);
     const [repeat, setRepeat] = useState(task.repeat);
 
     const handleSubmit = async (e) => {
@@ -17,6 +19,8 @@ export default function EditTask({ task, setIsEditing, onUpdateTodo }) {
             owner,
             type,
             text,
+            time,
+            timeReq,
             dueDate: dueDate ? new Date(dueDate).getTime() : null,
             repeat: dueDate ? repeat : false, // Повтор доступен только при наличии dueDate
         };
@@ -102,6 +106,33 @@ export default function EditTask({ task, setIsEditing, onUpdateTodo }) {
                                 className="form-checkbox"
                             />
                         </label>
+                    </div>
+                )}
+
+                <div className="form-group">
+                    <label htmlFor="timeReq">
+                        Установить время:
+                        <input
+                            type="checkbox"
+                            id="timeReq"
+                            checked={timeReq}
+                            onChange={(e) => setTimeReq(e.target.checked)}
+                            className="form-checkbox"
+                        />
+                    </label>
+
+                </div>
+
+                {(timeReq || time)&& (
+                    <div className="form-group">
+                        <label htmlFor="time">Время выполнения:</label>
+                        <input
+                            type="time"
+                            id="time"
+                            name="time"
+                            value={task.time}
+                            onChange={(e) => setTime(e.target.value)}
+                            required />
                     </div>
                 )}
 
